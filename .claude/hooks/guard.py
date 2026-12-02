@@ -21,14 +21,19 @@ ENV_IN_COMMAND = re.compile(r"(^|[\s/\\'\"=])\.env(\.(?!example\b)[\w.-]+)?(?=$|
 # Flags are matched only on the same line as the git command ([^;&|\n]), so text inside a
 # multi-line commit message or heredoc (e.g. a message that mentions --no-verify) is not a match.
 BASH_RULES = [
-    (re.compile(r"\bgit\s+add\b[^;&|\n]*\s(-f|--force)\b"),
-     "`git add --force` would commit gitignored files (private data, notes). Fix .gitignore instead."),
-    (re.compile(r"\bgit\s+push\b[^;&|\n]*\s(-f|--force|--force-with-lease)\b"),
-     "Force push is not allowed. Open a new PR or ask the user."),
-    (re.compile(r"\bgit\s+push\b[^;&|\n]*\s\+\S"),
-     "Force push (+refspec) is not allowed."),
-    (re.compile(r"\bgit\s+commit\b[^;&|\n]*\s--no-verify\b"),
-     "Skipping commit checks is not allowed. Fix the failing check."),
+    (
+        re.compile(r"\bgit\s+add\b[^;&|\n]*\s(-f|--force)\b"),
+        "`git add --force` would commit gitignored files (private data, notes). Fix .gitignore instead.",
+    ),
+    (
+        re.compile(r"\bgit\s+push\b[^;&|\n]*\s(-f|--force|--force-with-lease)\b"),
+        "Force push is not allowed. Open a new PR or ask the user.",
+    ),
+    (re.compile(r"\bgit\s+push\b[^;&|\n]*\s\+\S"), "Force push (+refspec) is not allowed."),
+    (
+        re.compile(r"\bgit\s+commit\b[^;&|\n]*\s--no-verify\b"),
+        "Skipping commit checks is not allowed. Fix the failing check.",
+    ),
 ]
 
 

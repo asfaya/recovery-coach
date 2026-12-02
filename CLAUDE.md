@@ -11,7 +11,7 @@ Read before non-trivial work: `docs/SPEC.md` (what and why), `docs/adr/` (decisi
 
 | Path | What |
 |---|---|
-| `apps/api/` | Python 3.12, FastAPI, Pydantic v2, managed with uv (Phase 3+) |
+| `apps/api/` | Python 3.11+, FastAPI, Pydantic v2, managed with uv (Phase 3+) |
 | `apps/web/` | Next.js App Router, TypeScript, shadcn/ui, Tailwind, pnpm (Phase 4+) |
 | `servers/personas-mcp/` | Python MCP server with synthetic personas (Phase 2) |
 | `evals/` | Eval cases and runner. `evals/private/` is gitignored |
@@ -43,8 +43,21 @@ Read before non-trivial work: `docs/SPEC.md` (what and why), `docs/adr/` (decisi
 
 ## Commands
 
-Filled in as each app is created. Phase 1: no application code yet.
+Python (uv workspace at the repo root; run from the root):
 
-<!-- api:    cd apps/api && uv run pytest && uv run ruff check . && uv run pyright -->
-<!-- web:    cd apps/web && pnpm test && pnpm lint && pnpm typecheck -->
-<!-- evals:  uv run python -m evals.run --suite public -->
+```
+uv sync                      # install / update the workspace
+uv run ruff format . && uv run ruff check .
+uv run pyright
+uv run pytest -q
+PERSONA=getting_sick uv run personas-mcp   # run the personas MCP server (stdio)
+```
+
+If `uv` is not on PATH, use `python -m uv` for commands. The `personas` server in `.mcp.json` runs
+`uv` directly, so it needs uv on PATH and a prior `uv sync` (the first sync is slower than MCP's
+startup timeout). Personas: steady, overreaching, getting_sick, poor_sleeper,
+bounce_back (`servers/personas-mcp/src/personas_mcp/scenarios.py`). The `personas` MCP server is
+registered in `.mcp.json` for exploring data from Claude Code.
+
+<!-- web:    cd apps/web && pnpm test && pnpm lint && pnpm typecheck  (Phase 4) -->
+<!-- evals:  uv run python -m evals.run --suite public  (Phase 3) -->

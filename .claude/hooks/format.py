@@ -33,7 +33,8 @@ def main() -> None:
         return
 
     if file.suffix == ".py":
-        ruff = shutil.which("ruff")
+        venv_ruff = [ROOT / ".venv" / "Scripts" / "ruff.exe", ROOT / ".venv" / "bin" / "ruff"]
+        ruff = next((str(p) for p in venv_ruff if p.exists()), None) or shutil.which("ruff")
         if not ruff:
             return
         run([ruff, "format", str(file)])

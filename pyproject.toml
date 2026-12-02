@@ -1,0 +1,33 @@
+[project]
+name = "recovery-coach"
+version = "0.1.0"
+description = "Workspace root for Recovery Coach Python packages"
+requires-python = ">=3.11"
+dependencies = ["personas-mcp"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["servers/personas-mcp"]
+
+[tool.uv.sources]
+personas-mcp = { workspace = true }
+
+[dependency-groups]
+dev = ["pytest>=8", "hypothesis>=6", "ruff>=0.8", "pyright>=1.1.390"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501"]  # formatter controls code width; long description strings are fine
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "servers/personas-mcp/tests"]
+
+[tool.pyright]
+include = ["servers"]
+pythonVersion = "3.11"
