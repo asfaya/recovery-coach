@@ -12,7 +12,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python \".claude/hooks/guard.py\"",
+            "command": "python \"$(git rev-parse --show-toplevel 2>/dev/null || echo \"$CLAUDE_PROJECT_DIR\")/.claude/hooks/guard.py\"",
             "timeout": 10,
             "onFailure": "block"
           }
@@ -25,7 +25,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python \".claude/hooks/format.py\"",
+            "command": "python \"$(git rev-parse --show-toplevel 2>/dev/null || echo \"$CLAUDE_PROJECT_DIR\")/.claude/hooks/format.py\"",
             "timeout": 60,
             "statusMessage": "Formatting"
           }

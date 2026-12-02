@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "personas": {
+      "command": "uv",
+      "args": ["run", "--quiet", "personas-mcp"],
+      "env": {
+        "PERSONA": "getting_sick"
+      }
+    }
+  }
+}

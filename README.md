@@ -8,7 +8,8 @@ with the reasons behind it.
 > Portfolio project. The public demo runs on synthetic personas; no real health data is published.
 > Not medical advice.
 
-**Status:** Phase 1 — repository and agent harness. See [`docs/ROADMAP.md`](docs/ROADMAP.md).
+**Status:** Phase 2 — synthetic personas MCP server ([`servers/personas-mcp`](servers/personas-mcp)).
+See [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## How it is built
 
@@ -41,3 +42,17 @@ The guard hook is itself tested: [`tests/hooks/test_guard.py`](tests/hooks/test_
 Next.js + TypeScript + shadcn/ui · Python + FastAPI + Pydantic · MCP · Postgres · Claude (with a
 local model via Ollama for development) — see [ADR 0001](docs/adr/0001-stack.md) and
 [ADR 0002](docs/adr/0002-llm-provider-and-cost.md).
+
+## Run it locally
+
+Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/) on your PATH.
+
+```bash
+uv sync                                   # install the workspace
+uv run pytest -q                          # 100+ tests
+PERSONA=getting_sick uv run personas-mcp  # MCP server over stdio
+```
+
+Personas: `steady`, `overreaching`, `getting_sick`, `poor_sleeper`, `bounce_back`. Opening the repo
+in Claude Code registers the `personas` MCP server from [`.mcp.json`](.mcp.json), so you can ask
+questions about a persona's data directly. Run `uv sync` once first.
