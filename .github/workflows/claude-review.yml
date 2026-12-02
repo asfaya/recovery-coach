@@ -1,0 +1,32 @@
+name: Claude review
+
+# Automated code review on every PR, using the same rules as the local `reviewer` subagent.
+# Requires the repository secret ANTHROPIC_API_KEY.
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+  id-token: write
+
+jobs:
+  review:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Review pull request #${{ github.event.pull_request.number }} in this repository.
+            Follow the review instructions in .claude/agents/reviewer.md and the rules in CLAUDE.md.
+            Compare against origin/${{ github.base_ref }}.
+            Post findings as inline comments on the relevant lines, then one summary comment.
+            If there are no findings, post a single short comment saying so.
+          claude_args: "--allowedTools Read,Grep,Glob,Bash(git diff:*),Bash(git log:*),Bash(gh pr comment:*),mcp__github_inline_comment__create_inline_comment"
